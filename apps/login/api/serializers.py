@@ -36,8 +36,6 @@ class LoginResponseSerializer(serializers.Serializer):
     access_token = serializers.CharField()
     refresh_token = serializers.CharField()
     expires_in = serializers.IntegerField(allow_null=True, required=False)
-    token_enriquecido = serializers.CharField()
-    data_expiracao_token_enriquecido = serializers.DateTimeField()
     sessao = SessaoResponseSerializer(
         allow_null=True,
         help_text=(

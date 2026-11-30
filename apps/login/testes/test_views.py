@@ -4,6 +4,7 @@ from datetime import UTC, datetime, timedelta
 from unittest.mock import Mock, patch
 from uuid import uuid4
 
+import httpx
 from django.conf import settings
 from django.test import SimpleTestCase
 from django.urls import reverse
@@ -28,8 +29,6 @@ _DADOS_AUTENTICACAO = {
     "access_token": "access-token",
     "refresh_token": "refresh-token",
     "expires_in": 300,
-    "token_enriquecido": "token-enriquecido",
-    "data_expiracao_token_enriquecido": "2026-09-09T20:00:00Z",
 }
 
 
@@ -54,17 +53,19 @@ class TestLoginView(SimpleTestCase):
         self.client.credentials(HTTP_X_API_KEY=settings.API_KEY)
         self.url = reverse("login")
 
-    @patch("apps.login.api.views.LoginService.autenticar_e_criar_sessao")
-    def test_login_com_sucesso_retorna_sessao(
+    @patch("apps.login.services.SessaoService.criar")
+    @patch("apps.login.services._client")
+    def test_login_retorna_tokens_oidc_e_sessao(
         self,
-        mock_autenticar: Mock,
+        cliente_gateway: Mock,
+        criar_sessao: Mock,
     ) -> None:
-        """Deve retornar 201 com dados de autenticação e sessão."""
-        mock_autenticar.return_value = ResultadoLogin(
-            dados_autenticacao=_DADOS_AUTENTICACAO,
-            sessao=_sessao(),
-            sessao_erro=None,
+        """Deve concluir o login com a resposta OIDC do Gateway."""
+        cliente_gateway.post.return_value = httpx.Response(
+            status.HTTP_200_OK, json=_DADOS_AUTENTICACAO
         )
+        sessao = _sessao()
+        criar_sessao.return_value = sessao
 
         response = self.client.post(
             self.url,
@@ -75,11 +76,16 @@ class TestLoginView(SimpleTestCase):
         assert response.status_code == status.HTTP_201_CREATED
         corpo = response.json()
         assert corpo["kc_user_id"] == _DADOS_AUTENTICACAO["kc_user_id"]
-        assert corpo["token_enriquecido"] == "token-enriquecido"
+        assert corpo["access_token"] == _DADOS_AUTENTICACAO["access_token"]
+        assert corpo["refresh_token"] == _DADOS_AUTENTICACAO["refresh_token"]
+        assert corpo["roles"] == _DADOS_AUTENTICACAO["roles"]
+        assert corpo["sessao"]["sessao_id"] == str(sessao.sessao_id)
         assert corpo["sessao"]["sistemas"] == [
             {"sistema_id": 1, "sistema_nome": "CoreSSO"}
         ]
         assert corpo["sessao_erro"] is None
+        assert "token_enriquecido" not in corpo
+        assert "data_expiracao_token_enriquecido" not in corpo
         assert "senha" not in corpo
 
     @patch("apps.login.api.views.LoginService.autenticar_e_criar_sessao")
