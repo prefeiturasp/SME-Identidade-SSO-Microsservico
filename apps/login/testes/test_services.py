@@ -28,8 +28,6 @@ _DADOS_AUTENTICACAO = {
     "access_token": "access-token",
     "refresh_token": "refresh-token",
     "expires_in": 300,
-    "token_enriquecido": "token-enriquecido",
-    "data_expiracao_token_enriquecido": "2026-09-09T20:00:00Z",
 }
 
 
