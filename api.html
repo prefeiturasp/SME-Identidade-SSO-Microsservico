@@ -14,7 +14,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=2346ddef"></script>
+      <script src="_static/documentation_options.js?v=c0c8e3fa"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/translations.js?v=71a39b36"></script>
@@ -61,6 +61,15 @@
 <li class="toctree-l4"><a class="reference internal" href="#apps.core.api.serializers.HealthStatusSerializer.status"><code class="docutils literal notranslate"><span class="pre">HealthStatusSerializer.status</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#apps.core.api_clients.get_api_client"><code class="docutils literal notranslate"><span class="pre">get_api_client()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#apps.core.api_clients.close_api_clients"><code class="docutils literal notranslate"><span class="pre">close_api_clients()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#apps.core.http_client.ServiceClient"><code class="docutils literal notranslate"><span class="pre">ServiceClient</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#apps.core.http_client.ServiceClient.get"><code class="docutils literal notranslate"><span class="pre">ServiceClient.get()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#apps.core.http_client.ServiceClient.post"><code class="docutils literal notranslate"><span class="pre">ServiceClient.post()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#apps.core.http_client.ServiceClient.put"><code class="docutils literal notranslate"><span class="pre">ServiceClient.put()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#apps.core.http_client.ServiceClient.close"><code class="docutils literal notranslate"><span class="pre">ServiceClient.close()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#module-apps.autenticacao.api.autenticacao">Autenticação</a><ul>
@@ -82,60 +91,7 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#module-apps.gateway_ms.cliente">Gateway-MS</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#apps.gateway_ms.cliente.cliente_gateway_ms"><code class="docutils literal notranslate"><span class="pre">cliente_gateway_ms()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#module-apps.sessoes.dominio">Sessões</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#apps.sessoes.dominio.Sessao"><code class="docutils literal notranslate"><span class="pre">Sessao</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.dominio.Sessao.sessao_id"><code class="docutils literal notranslate"><span class="pre">Sessao.sessao_id</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.dominio.Sessao.login"><code class="docutils literal notranslate"><span class="pre">Sessao.login</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.dominio.Sessao.kc_user_id"><code class="docutils literal notranslate"><span class="pre">Sessao.kc_user_id</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.dominio.Sessao.sistemas"><code class="docutils literal notranslate"><span class="pre">Sessao.sistemas</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.dominio.Sessao.criado_em"><code class="docutils literal notranslate"><span class="pre">Sessao.criado_em</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.dominio.Sessao.ultima_atividade"><code class="docutils literal notranslate"><span class="pre">Sessao.ultima_atividade</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.dominio.Sessao.expira_em"><code class="docutils literal notranslate"><span class="pre">Sessao.expira_em</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">Sessao.sessao_id</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">Sessao.login</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">Sessao.kc_user_id</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">Sessao.criado_em</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">Sessao.ultima_atividade</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">Sessao.expira_em</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">Sessao.sistemas</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.dominio.Sessao.to_dict"><code class="docutils literal notranslate"><span class="pre">Sessao.to_dict()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.dominio.Sessao.from_dict"><code class="docutils literal notranslate"><span class="pre">Sessao.from_dict()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#apps.sessoes.services.GatewayIndisponivelError"><code class="docutils literal notranslate"><span class="pre">GatewayIndisponivelError</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#apps.sessoes.services.ResultadoValidacao"><code class="docutils literal notranslate"><span class="pre">ResultadoValidacao</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.services.ResultadoValidacao.situacao"><code class="docutils literal notranslate"><span class="pre">ResultadoValidacao.situacao</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.services.ResultadoValidacao.sessao"><code class="docutils literal notranslate"><span class="pre">ResultadoValidacao.sessao</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.services.ResultadoValidacao.cache_disponivel"><code class="docutils literal notranslate"><span class="pre">ResultadoValidacao.cache_disponivel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">ResultadoValidacao.situacao</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id8"><code class="docutils literal notranslate"><span class="pre">ResultadoValidacao.sessao</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">ResultadoValidacao.cache_disponivel</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#apps.sessoes.services.SessaoService"><code class="docutils literal notranslate"><span class="pre">SessaoService</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.services.SessaoService.criar"><code class="docutils literal notranslate"><span class="pre">SessaoService.criar()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.services.SessaoService.obter"><code class="docutils literal notranslate"><span class="pre">SessaoService.obter()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.services.SessaoService.validar"><code class="docutils literal notranslate"><span class="pre">SessaoService.validar()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.services.SessaoService.renovar"><code class="docutils literal notranslate"><span class="pre">SessaoService.renovar()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.services.SessaoService.encerrar"><code class="docutils literal notranslate"><span class="pre">SessaoService.encerrar()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#apps.sessoes.logout_global.ResultadoNotificacao"><code class="docutils literal notranslate"><span class="pre">ResultadoNotificacao</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.logout_global.ResultadoNotificacao.sistema_id"><code class="docutils literal notranslate"><span class="pre">ResultadoNotificacao.sistema_id</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.logout_global.ResultadoNotificacao.sistema_nome"><code class="docutils literal notranslate"><span class="pre">ResultadoNotificacao.sistema_nome</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.logout_global.ResultadoNotificacao.sucesso"><code class="docutils literal notranslate"><span class="pre">ResultadoNotificacao.sucesso</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.logout_global.ResultadoNotificacao.detalhe"><code class="docutils literal notranslate"><span class="pre">ResultadoNotificacao.detalhe</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">ResultadoNotificacao.sistema_id</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">ResultadoNotificacao.sistema_nome</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">ResultadoNotificacao.sucesso</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">ResultadoNotificacao.detalhe</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#apps.sessoes.logout_global.notificar_logout_global"><code class="docutils literal notranslate"><span class="pre">notificar_logout_global()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sessoes">Sessões</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#apps.sessoes.api.views.CriarSessaoView"><code class="docutils literal notranslate"><span class="pre">CriarSessaoView</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#apps.sessoes.api.views.CriarSessaoView.post"><code class="docutils literal notranslate"><span class="pre">CriarSessaoView.post()</span></code></a></li>
 </ul>
@@ -160,21 +116,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#apps.sessoes.api.serializers.LogoutResponseSerializer"><code class="docutils literal notranslate"><span class="pre">LogoutResponseSerializer</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#module-apps.login.services">Login</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#apps.login.services.LoginError"><code class="docutils literal notranslate"><span class="pre">LoginError</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#apps.login.services.ResultadoLogin"><code class="docutils literal notranslate"><span class="pre">ResultadoLogin</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apps.login.services.ResultadoLogin.dados_autenticacao"><code class="docutils literal notranslate"><span class="pre">ResultadoLogin.dados_autenticacao</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.login.services.ResultadoLogin.sessao"><code class="docutils literal notranslate"><span class="pre">ResultadoLogin.sessao</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apps.login.services.ResultadoLogin.sessao_erro"><code class="docutils literal notranslate"><span class="pre">ResultadoLogin.sessao_erro</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id14"><code class="docutils literal notranslate"><span class="pre">ResultadoLogin.dados_autenticacao</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id15"><code class="docutils literal notranslate"><span class="pre">ResultadoLogin.sessao</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id16"><code class="docutils literal notranslate"><span class="pre">ResultadoLogin.sessao_erro</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#apps.login.services.LoginService"><code class="docutils literal notranslate"><span class="pre">LoginService</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apps.login.services.LoginService.autenticar_e_criar_sessao"><code class="docutils literal notranslate"><span class="pre">LoginService.autenticar_e_criar_sessao()</span></code></a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="#login">Login</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#apps.login.api.views.LoginView"><code class="docutils literal notranslate"><span class="pre">LoginView</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#apps.login.api.views.LoginView.post"><code class="docutils literal notranslate"><span class="pre">LoginView.post()</span></code></a></li>
 </ul>
@@ -279,6 +221,160 @@ informar o estado atual da aplicação e de suas dependências.</p>
 </dd></dl>
 
 <p id="module-apps.core.api.urls">Configuração de rotas da API da aplicação core.</p>
+<p id="module-apps.core.api_clients">Clientes HTTP das APIs de domínio.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="apps.core.api_clients.get_api_client">
+<span class="sig-prename descclassname"><span class="pre">apps.core.api_clients.</span></span><span class="sig-name descname"><span class="pre">get_api_client</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">domain</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/core/api_clients.html#get_api_client"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.core.api_clients.get_api_client" title="Link para esta definição"></a></dt>
+<dd><p>Retorna o cliente HTTP cacheado para a API de um domínio.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>domain</strong> (<em>Literal</em><em>[</em><em>'gateway'</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#apps.core.http_client.ServiceClient" title="apps.core.http_client.ServiceClient"><em>ServiceClient</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="apps.core.api_clients.close_api_clients">
+<span class="sig-prename descclassname"><span class="pre">apps.core.api_clients.</span></span><span class="sig-name descname"><span class="pre">close_api_clients</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/core/api_clients.html#close_api_clients"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.core.api_clients.close_api_clients" title="Link para esta definição"></a></dt>
+<dd><p>Fecha todos os clientes HTTP cacheados.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-apps.core.http_client">Comunicação HTTP com serviços externos.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="apps.core.http_client.ServiceClient">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.core.http_client.</span></span><span class="sig-name descname"><span class="pre">ServiceClient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dominio</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key_header</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'X-API-Key'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/core/http_client.html#ServiceClient"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.core.http_client.ServiceClient" title="Link para esta definição"></a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Executa chamadas HTTP para serviços externos.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base_url</strong> – URL base do serviço externo.</p></li>
+<li><p><strong>dominio</strong> – Nome do domínio associado ao cliente.</p></li>
+<li><p><strong>api_key</strong> – Chave de autenticação enviada ao serviço externo.</p></li>
+<li><p><strong>api_key_header</strong> – Nome do header usado para enviar a chave.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>base_url</strong> (<em>str</em>)</p></li>
+<li><p><strong>dominio</strong> (<em>str</em>)</p></li>
+<li><p><strong>api_key</strong> (<em>str</em>)</p></li>
+<li><p><strong>api_key_header</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="apps.core.http_client.ServiceClient.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/core/http_client.html#ServiceClient.get"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.core.http_client.ServiceClient.get" title="Link para esta definição"></a></dt>
+<dd><p>Executa uma requisição GET.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – Caminho relativo da requisição.</p></li>
+<li><p><strong>params</strong> – Parâmetros de query enviados na requisição.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Resposta HTTP recebida do serviço externo.</p>
+</dd>
+<dt class="field-odd">Levanta<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>httpx.HTTPError</strong> – Em caso de falha de transporte ou timeout.</p>
+</dd>
+<dt class="field-even">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>path</strong> (<em>str</em>)</p></li>
+<li><p><strong>params</strong> (<em>dict</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Response</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="apps.core.http_client.ServiceClient.post">
+<span class="sig-name descname"><span class="pre">post</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/core/http_client.html#ServiceClient.post"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.core.http_client.ServiceClient.post" title="Link para esta definição"></a></dt>
+<dd><p>Executa uma requisição POST.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – Caminho relativo da requisição.</p></li>
+<li><p><strong>payload</strong> – Corpo JSON enviado na requisição.</p></li>
+<li><p><strong>params</strong> – Parâmetros de query enviados na requisição.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Resposta HTTP recebida do serviço externo.</p>
+</dd>
+<dt class="field-odd">Levanta<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>httpx.HTTPError</strong> – Em caso de falha de transporte ou timeout.</p>
+</dd>
+<dt class="field-even">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>path</strong> (<em>str</em>)</p></li>
+<li><p><strong>payload</strong> (<em>dict</em><em> | </em><em>list</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>params</strong> (<em>dict</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Response</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="apps.core.http_client.ServiceClient.put">
+<span class="sig-name descname"><span class="pre">put</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/core/http_client.html#ServiceClient.put"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.core.http_client.ServiceClient.put" title="Link para esta definição"></a></dt>
+<dd><p>Executa uma requisição PUT.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – Caminho relativo da requisição.</p></li>
+<li><p><strong>payload</strong> – Corpo JSON enviado na requisição.</p></li>
+<li><p><strong>params</strong> – Parâmetros de query enviados na requisição.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Resposta HTTP recebida do serviço externo.</p>
+</dd>
+<dt class="field-odd">Levanta<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>httpx.HTTPError</strong> – Em caso de falha de transporte ou timeout.</p>
+</dd>
+<dt class="field-even">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>path</strong> (<em>str</em>)</p></li>
+<li><p><strong>payload</strong> (<em>dict</em><em> | </em><em>list</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>params</strong> (<em>dict</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Response</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="apps.core.http_client.ServiceClient.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/core/http_client.html#ServiceClient.close"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.core.http_client.ServiceClient.close" title="Link para esta definição"></a></dt>
+<dd><p>Fecha conexões HTTP mantidas pelo cliente.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 <section id="module-apps.autenticacao.api.autenticacao">
 <span id="autenticacao"></span><h2>Autenticação<a class="headerlink" href="#module-apps.autenticacao.api.autenticacao" title="Link para este cabeçalho"></a></h2>
@@ -462,36 +558,16 @@ contrário.</p>
 </dd></dl>
 
 </section>
-<section id="module-apps.gateway_ms.cliente">
-<span id="gateway-ms"></span><h2>Gateway-MS<a class="headerlink" href="#module-apps.gateway_ms.cliente" title="Link para este cabeçalho"></a></h2>
-<p>Cliente HTTP do SME-Identidade-Gateway-Microsservico.</p>
-<dl class="py function">
-<dt class="sig sig-object py" id="apps.gateway_ms.cliente.cliente_gateway_ms">
-<span class="sig-prename descclassname"><span class="pre">apps.gateway_ms.cliente.</span></span><span class="sig-name descname"><span class="pre">cliente_gateway_ms</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/gateway_ms/cliente.html#cliente_gateway_ms"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.gateway_ms.cliente.cliente_gateway_ms" title="Link para esta definição"></a></dt>
-<dd><p>Cria um cliente HTTP configurado para o Gateway.</p>
-<p>Uso: <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">cliente_gateway_ms()</span> <span class="pre">as</span> <span class="pre">cliente:</span> <span class="pre">cliente.get(...)</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Retorna<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Cliente HTTP com URL base, timeout e API Key do Gateway já
-configurados.</p>
-</dd>
-<dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Client</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-</section>
-<section id="module-apps.sessoes.dominio">
-<span id="sessoes"></span><h2>Sessões<a class="headerlink" href="#module-apps.sessoes.dominio" title="Link para este cabeçalho"></a></h2>
+<section id="sessoes">
+<h2>Sessões<a class="headerlink" href="#sessoes" title="Link para este cabeçalho"></a></h2>
 <p>Modelo de domínio da sessão compartilhada.</p>
 <p>A sessão não é persistida em banco relacional — vive inteiramente no
 KeyDB, com TTL natural (ver <code class="docutils literal notranslate"><span class="pre">apps.sessoes.services.SessaoService</span></code>).
 Este módulo define apenas a estrutura de dados e sua serialização
 para/de JSON, sem lógica de negócio.</p>
 <dl class="py class">
-<dt class="sig sig-object py" id="apps.sessoes.dominio.Sessao">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.sessoes.dominio.</span></span><span class="sig-name descname"><span class="pre">Sessao</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sessao_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">login</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kc_user_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">criado_em</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ultima_atividade</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expira_em</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sistemas=&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/dominio.html#Sessao"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.sessoes.dominio.Sessao" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.sessoes.dominio.</span></span><span class="sig-name descname"><span class="pre">Sessao</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sessao_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">login</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kc_user_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">criado_em</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ultima_atividade</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expira_em</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sistemas=&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/dominio.html#Sessao"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Sessão compartilhada de um usuário entre sistemas integrados.</p>
 <dl class="field-list simple">
@@ -508,8 +584,8 @@ para/de JSON, sem lógica de negócio.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.dominio.Sessao.sessao_id">
-<span class="sig-name descname"><span class="pre">sessao_id</span></span><a class="headerlink" href="#apps.sessoes.dominio.Sessao.sessao_id" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sessao_id</span></span></dt>
 <dd><p>Identificador único da sessão.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -519,8 +595,8 @@ para/de JSON, sem lógica de negócio.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.dominio.Sessao.login">
-<span class="sig-name descname"><span class="pre">login</span></span><a class="headerlink" href="#apps.sessoes.dominio.Sessao.login" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">login</span></span></dt>
 <dd><p>Login do usuário autenticado.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -530,8 +606,8 @@ para/de JSON, sem lógica de negócio.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.dominio.Sessao.kc_user_id">
-<span class="sig-name descname"><span class="pre">kc_user_id</span></span><a class="headerlink" href="#apps.sessoes.dominio.Sessao.kc_user_id" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">kc_user_id</span></span></dt>
 <dd><p>Identificador do usuário no Keycloak.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -541,8 +617,8 @@ para/de JSON, sem lógica de negócio.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.dominio.Sessao.sistemas">
-<span class="sig-name descname"><span class="pre">sistemas</span></span><a class="headerlink" href="#apps.sessoes.dominio.Sessao.sistemas" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sistemas</span></span></dt>
 <dd><p>Sistemas aos quais o usuário tinha acesso no
 momento da criação da sessão (<code class="docutils literal notranslate"><span class="pre">sistema_id</span></code>,
 <code class="docutils literal notranslate"><span class="pre">sistema_nome</span></code>).</p>
@@ -554,8 +630,8 @@ momento da criação da sessão (<code class="docutils literal notranslate"><spa
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.dominio.Sessao.criado_em">
-<span class="sig-name descname"><span class="pre">criado_em</span></span><a class="headerlink" href="#apps.sessoes.dominio.Sessao.criado_em" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">criado_em</span></span></dt>
 <dd><p>Data/hora de criação da sessão.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -565,8 +641,8 @@ momento da criação da sessão (<code class="docutils literal notranslate"><spa
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.dominio.Sessao.ultima_atividade">
-<span class="sig-name descname"><span class="pre">ultima_atividade</span></span><a class="headerlink" href="#apps.sessoes.dominio.Sessao.ultima_atividade" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">ultima_atividade</span></span></dt>
 <dd><p>Data/hora da última renovação da sessão.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -576,8 +652,8 @@ momento da criação da sessão (<code class="docutils literal notranslate"><spa
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.dominio.Sessao.expira_em">
-<span class="sig-name descname"><span class="pre">expira_em</span></span><a class="headerlink" href="#apps.sessoes.dominio.Sessao.expira_em" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">expira_em</span></span></dt>
 <dd><p>Teto absoluto de duração máxima da sessão — não se
 move após a criação.</p>
 <dl class="field-list simple">
@@ -588,43 +664,43 @@ move após a criação.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id0">
-<span class="sig-name descname"><span class="pre">sessao_id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">UUID</span></em><a class="headerlink" href="#id0" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sessao_id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">UUID</span></em></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id1">
-<span class="sig-name descname"><span class="pre">login</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#id1" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">login</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id2">
-<span class="sig-name descname"><span class="pre">kc_user_id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#id2" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">kc_user_id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id3">
-<span class="sig-name descname"><span class="pre">criado_em</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">datetime</span></em><a class="headerlink" href="#id3" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">criado_em</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">datetime</span></em></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id4">
-<span class="sig-name descname"><span class="pre">ultima_atividade</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">datetime</span></em><a class="headerlink" href="#id4" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">ultima_atividade</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">datetime</span></em></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id5">
-<span class="sig-name descname"><span class="pre">expira_em</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">datetime</span></em><a class="headerlink" href="#id5" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">expira_em</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">datetime</span></em></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id6">
-<span class="sig-name descname"><span class="pre">sistemas</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#id6" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sistemas</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></em></dt>
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="apps.sessoes.dominio.Sessao.to_dict">
-<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/dominio.html#Sessao.to_dict"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.sessoes.dominio.Sessao.to_dict" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/dominio.html#Sessao.to_dict"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Serializa a sessão para um dicionário JSON-compatível.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Retorna<span class="colon">:</span></dt>
@@ -638,33 +714,33 @@ pronto para armazenamento no cache.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="apps.sessoes.dominio.Sessao.from_dict">
-<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dados</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/dominio.html#Sessao.from_dict"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.sessoes.dominio.Sessao.from_dict" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dados</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/dominio.html#Sessao.from_dict"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Reconstrói uma sessão a partir de um dicionário serializado.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>dados</strong> – Dicionário no formato retornado por
-<a class="reference internal" href="#apps.sessoes.dominio.Sessao.to_dict" title="apps.sessoes.dominio.Sessao.to_dict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code></a>.</p>
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code>.</p>
 </dd>
 <dt class="field-even">Retorna<span class="colon">:</span></dt>
-<dd class="field-even"><p>Instância de <a class="reference internal" href="#apps.sessoes.dominio.Sessao" title="apps.sessoes.dominio.Sessao"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sessao</span></code></a> com os tipos originais
+<dd class="field-even"><p>Instância de <code class="xref py py-class docutils literal notranslate"><span class="pre">Sessao</span></code> com os tipos originais
 restaurados.</p>
 </dd>
 <dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>dados</strong> (<em>dict</em>)</p>
 </dd>
 <dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#apps.sessoes.dominio.Sessao" title="apps.sessoes.dominio.Sessao"><em>Sessao</em></a></p>
+<dd class="field-even"><p><em>Sessao</em></p>
 </dd>
 </dl>
 </dd></dl>
 
 </dd></dl>
 
-<p id="module-apps.sessoes.services">Serviço de domínio da sessão compartilhada.</p>
+<p>Serviço de domínio da sessão compartilhada.</p>
 <dl class="py exception">
-<dt class="sig sig-object py" id="apps.sessoes.services.GatewayIndisponivelError">
-<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.sessoes.services.</span></span><span class="sig-name descname"><span class="pre">GatewayIndisponivelError</span></span><a class="reference internal" href="_modules/apps/sessoes/services.html#GatewayIndisponivelError"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.sessoes.services.GatewayIndisponivelError" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.sessoes.services.</span></span><span class="sig-name descname"><span class="pre">GatewayIndisponivelError</span></span><a class="reference internal" href="_modules/apps/sessoes/services.html#GatewayIndisponivelError"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
 <p>O Gateway não respondeu a tempo ou está inacessível.</p>
 <p>Levantada na criação da sessão: sem saber os sistemas do usuário,
@@ -675,22 +751,22 @@ ausência de dados complementares não impede a autenticação).</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="apps.sessoes.services.ResultadoValidacao">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.sessoes.services.</span></span><span class="sig-name descname"><span class="pre">ResultadoValidacao</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">situacao</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sessao</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache_disponivel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/services.html#ResultadoValidacao"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.sessoes.services.ResultadoValidacao" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.sessoes.services.</span></span><span class="sig-name descname"><span class="pre">ResultadoValidacao</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">situacao</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sessao</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache_disponivel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/services.html#ResultadoValidacao"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Resultado da validação de uma sessão.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>situacao</strong> (<em>str</em>)</p></li>
-<li><p><strong>sessao</strong> (<a class="reference internal" href="#apps.sessoes.dominio.Sessao" title="apps.sessoes.dominio.Sessao"><em>Sessao</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>sessao</strong> (<em>Sessao</em><em> | </em><em>None</em>)</p></li>
 <li><p><strong>cache_disponivel</strong> (<em>bool</em>)</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.services.ResultadoValidacao.situacao">
-<span class="sig-name descname"><span class="pre">situacao</span></span><a class="headerlink" href="#apps.sessoes.services.ResultadoValidacao.situacao" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">situacao</span></span></dt>
 <dd><p>Um de <code class="docutils literal notranslate"><span class="pre">&quot;valida&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;expirada_por_inatividade&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;expirada_por_duracao_maxima&quot;</span></code> ou <code class="docutils literal notranslate"><span class="pre">&quot;nao_encontrada&quot;</span></code>.</p>
 <dl class="field-list simple">
@@ -701,19 +777,19 @@ ausência de dados complementares não impede a autenticação).</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.services.ResultadoValidacao.sessao">
-<span class="sig-name descname"><span class="pre">sessao</span></span><a class="headerlink" href="#apps.sessoes.services.ResultadoValidacao.sessao" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sessao</span></span></dt>
 <dd><p>A sessão consultada, quando encontrada.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#apps.sessoes.dominio.Sessao" title="apps.sessoes.dominio.Sessao">apps.sessoes.dominio.Sessao</a> | None</p>
+<dd class="field-odd"><p>apps.sessoes.dominio.Sessao | None</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.services.ResultadoValidacao.cache_disponivel">
-<span class="sig-name descname"><span class="pre">cache_disponivel</span></span><a class="headerlink" href="#apps.sessoes.services.ResultadoValidacao.cache_disponivel" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">cache_disponivel</span></span></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">False</span></code> quando não foi possível confirmar
 se a sessão existe porque o cache está indisponível.</p>
 <dl class="field-list simple">
@@ -724,30 +800,30 @@ se a sessão existe porque o cache está indisponível.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id7">
-<span class="sig-name descname"><span class="pre">situacao</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#id7" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">situacao</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id8">
-<span class="sig-name descname"><span class="pre">sessao</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#apps.sessoes.dominio.Sessao" title="apps.sessoes.dominio.Sessao"><span class="pre">Sessao</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#id8" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sessao</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sessao</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id9">
-<span class="sig-name descname"><span class="pre">cache_disponivel</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em><a class="headerlink" href="#id9" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">cache_disponivel</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="apps.sessoes.services.SessaoService">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.sessoes.services.</span></span><span class="sig-name descname"><span class="pre">SessaoService</span></span><a class="reference internal" href="_modules/apps/sessoes/services.html#SessaoService"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.sessoes.services.SessaoService" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.sessoes.services.</span></span><span class="sig-name descname"><span class="pre">SessaoService</span></span><a class="reference internal" href="_modules/apps/sessoes/services.html#SessaoService"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Serviço responsável pela sessão compartilhada.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="apps.sessoes.services.SessaoService.criar">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">criar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">login</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kc_user_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/services.html#SessaoService.criar"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.sessoes.services.SessaoService.criar" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">criar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">login</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kc_user_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/services.html#SessaoService.criar"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Cria uma nova sessão compartilhada.</p>
 <p>Consulta o Gateway para obter os sistemas aos quais o usuário
 tem acesso e grava a sessão no cache, com TTL calculado para
@@ -763,7 +839,7 @@ nunca ultrapassar a duração máxima configurada.</p>
 <dd class="field-even"><p>A sessão recém-criada.</p>
 </dd>
 <dt class="field-odd">Levanta<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#apps.sessoes.services.GatewayIndisponivelError" title="apps.sessoes.services.GatewayIndisponivelError"><strong>GatewayIndisponivelError</strong></a> – O Gateway não respondeu a tempo
+<dd class="field-odd"><p><strong>GatewayIndisponivelError</strong> – O Gateway não respondeu a tempo
     ou está inacessível.</p>
 </dd>
 <dt class="field-even">Parâmetros<span class="colon">:</span></dt>
@@ -773,14 +849,14 @@ nunca ultrapassar a duração máxima configurada.</p>
 </ul>
 </dd>
 <dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#apps.sessoes.dominio.Sessao" title="apps.sessoes.dominio.Sessao"><em>Sessao</em></a></p>
+<dd class="field-odd"><p><em>Sessao</em></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="apps.sessoes.services.SessaoService.obter">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">obter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sessao_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/services.html#SessaoService.obter"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.sessoes.services.SessaoService.obter" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">obter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sessao_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/services.html#SessaoService.obter"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Obtém uma sessão do cache.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
@@ -796,14 +872,14 @@ casos.</p>
 <dd class="field-odd"><p><strong>sessao_id</strong> (<em>UUID</em>)</p>
 </dd>
 <dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
-<dd class="field-even"><p>tuple[<a class="reference internal" href="#apps.sessoes.dominio.Sessao" title="apps.sessoes.dominio.Sessao"><em>Sessao</em></a> | None, bool]</p>
+<dd class="field-even"><p>tuple[<em>Sessao</em> | None, bool]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="apps.sessoes.services.SessaoService.validar">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sessao_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/services.html#SessaoService.validar"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.sessoes.services.SessaoService.validar" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sessao_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/services.html#SessaoService.validar"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Valida uma sessão, sem renovar sua atividade.</p>
 <p>Operação de leitura pura — não atualiza <code class="docutils literal notranslate"><span class="pre">ultima_atividade</span></code>,
 para que uma consulta não prolongue artificialmente uma
@@ -819,14 +895,14 @@ sessão que deveria expirar por inatividade.</p>
 <dd class="field-odd"><p><strong>sessao_id</strong> (<em>UUID</em>)</p>
 </dd>
 <dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#apps.sessoes.services.ResultadoValidacao" title="apps.sessoes.services.ResultadoValidacao"><em>ResultadoValidacao</em></a></p>
+<dd class="field-even"><p><em>ResultadoValidacao</em></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="apps.sessoes.services.SessaoService.renovar">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">renovar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sessao_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/services.html#SessaoService.renovar"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.sessoes.services.SessaoService.renovar" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">renovar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sessao_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/services.html#SessaoService.renovar"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Renova a atividade de uma sessão válida.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
@@ -840,14 +916,14 @@ se a sessão não existir ou já estiver expirada.</p>
 <dd class="field-odd"><p><strong>sessao_id</strong> (<em>UUID</em>)</p>
 </dd>
 <dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#apps.sessoes.dominio.Sessao" title="apps.sessoes.dominio.Sessao"><em>Sessao</em></a> | None</p>
+<dd class="field-even"><p><em>Sessao</em> | None</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="apps.sessoes.services.SessaoService.encerrar">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">encerrar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sessao_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/services.html#SessaoService.encerrar"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.sessoes.services.SessaoService.encerrar" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">encerrar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sessao_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/services.html#SessaoService.encerrar"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Encerra uma sessão, removendo-a do cache.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
@@ -863,22 +939,22 @@ idempotente, não é erro.</p>
 <dd class="field-odd"><p><strong>sessao_id</strong> (<em>UUID</em>)</p>
 </dd>
 <dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#apps.sessoes.dominio.Sessao" title="apps.sessoes.dominio.Sessao"><em>Sessao</em></a> | None</p>
+<dd class="field-even"><p><em>Sessao</em> | None</p>
 </dd>
 </dl>
 </dd></dl>
 
 </dd></dl>
 
-<p id="module-apps.sessoes.logout_global">Propagação de logout global para os sistemas conectados à sessão.</p>
+<p>Propagação de logout global para os sistemas conectados à sessão.</p>
 <dl class="py class">
-<dt class="sig sig-object py" id="apps.sessoes.logout_global.ResultadoNotificacao">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.sessoes.logout_global.</span></span><span class="sig-name descname"><span class="pre">ResultadoNotificacao</span></span><a class="reference internal" href="_modules/apps/sessoes/logout_global.html#ResultadoNotificacao"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.sessoes.logout_global.ResultadoNotificacao" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.sessoes.logout_global.</span></span><span class="sig-name descname"><span class="pre">ResultadoNotificacao</span></span><a class="reference internal" href="_modules/apps/sessoes/logout_global.html#ResultadoNotificacao"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">TypedDict</span></code></p>
 <p>Resultado da notificação de logout a um sistema.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.logout_global.ResultadoNotificacao.sistema_id">
-<span class="sig-name descname"><span class="pre">sistema_id</span></span><a class="headerlink" href="#apps.sessoes.logout_global.ResultadoNotificacao.sistema_id" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sistema_id</span></span></dt>
 <dd><p>Identificador do sistema notificado.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -888,8 +964,8 @@ idempotente, não é erro.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.logout_global.ResultadoNotificacao.sistema_nome">
-<span class="sig-name descname"><span class="pre">sistema_nome</span></span><a class="headerlink" href="#apps.sessoes.logout_global.ResultadoNotificacao.sistema_nome" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sistema_nome</span></span></dt>
 <dd><p>Nome do sistema notificado.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -899,8 +975,8 @@ idempotente, não é erro.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.logout_global.ResultadoNotificacao.sucesso">
-<span class="sig-name descname"><span class="pre">sucesso</span></span><a class="headerlink" href="#apps.sessoes.logout_global.ResultadoNotificacao.sucesso" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sucesso</span></span></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">True</span></code> se a notificação foi entregue com sucesso.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -910,8 +986,8 @@ idempotente, não é erro.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.sessoes.logout_global.ResultadoNotificacao.detalhe">
-<span class="sig-name descname"><span class="pre">detalhe</span></span><a class="headerlink" href="#apps.sessoes.logout_global.ResultadoNotificacao.detalhe" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">detalhe</span></span></dt>
 <dd><p>Motivo da falha, quando <code class="docutils literal notranslate"><span class="pre">sucesso</span></code> é <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -921,30 +997,30 @@ idempotente, não é erro.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id10">
-<span class="sig-name descname"><span class="pre">sistema_id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#id10" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sistema_id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id11">
-<span class="sig-name descname"><span class="pre">sistema_nome</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#id11" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sistema_nome</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id12">
-<span class="sig-name descname"><span class="pre">sucesso</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#id12" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sucesso</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id13">
-<span class="sig-name descname"><span class="pre">detalhe</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#id13" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">detalhe</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="apps.sessoes.logout_global.notificar_logout_global">
-<span class="sig-prename descclassname"><span class="pre">apps.sessoes.logout_global.</span></span><span class="sig-name descname"><span class="pre">notificar_logout_global</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sessao</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/logout_global.html#notificar_logout_global"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.sessoes.logout_global.notificar_logout_global" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">apps.sessoes.logout_global.</span></span><span class="sig-name descname"><span class="pre">notificar_logout_global</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sessao</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/sessoes/logout_global.html#notificar_logout_global"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Notifica os sistemas conectados à sessão sobre o logout global.</p>
 <p>Dispara uma notificação em paralelo para cada sistema com
 callback configurado (<code class="docutils literal notranslate"><span class="pre">settings.LOGOUT_CALLBACKS</span></code>). Sistemas
@@ -969,10 +1045,10 @@ dos demais.</p>
 <dd class="field-even"><p>Um resultado por sistema da sessão, na mesma ordem.</p>
 </dd>
 <dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>sessao</strong> (<a class="reference internal" href="#apps.sessoes.dominio.Sessao" title="apps.sessoes.dominio.Sessao"><em>Sessao</em></a>)</p>
+<dd class="field-odd"><p><strong>sessao</strong> (<em>Sessao</em>)</p>
 </dd>
 <dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
-<dd class="field-even"><p>list[<a class="reference internal" href="#apps.sessoes.logout_global.ResultadoNotificacao" title="apps.sessoes.logout_global.ResultadoNotificacao"><em>ResultadoNotificacao</em></a>]</p>
+<dd class="field-even"><p>list[<em>ResultadoNotificacao</em>]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1158,12 +1234,12 @@ chamador só precisa saber que não pode mais usá-la.</p>
 </dd></dl>
 
 </section>
-<section id="module-apps.login.services">
-<span id="login"></span><h2>Login<a class="headerlink" href="#module-apps.login.services" title="Link para este cabeçalho"></a></h2>
+<section id="login">
+<h2>Login<a class="headerlink" href="#login" title="Link para este cabeçalho"></a></h2>
 <p>Serviço de login orquestrado: autenticação + sessão compartilhada.</p>
 <dl class="py exception">
-<dt class="sig sig-object py" id="apps.login.services.LoginError">
-<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.login.services.</span></span><span class="sig-name descname"><span class="pre">LoginError</span></span><a class="reference internal" href="_modules/apps/login/services.html#LoginError"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.login.services.LoginError" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.login.services.</span></span><span class="sig-name descname"><span class="pre">LoginError</span></span><a class="reference internal" href="_modules/apps/login/services.html#LoginError"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
 <p>Login ou senha inválidos.</p>
 <p>Levantada tanto para senha incorreta quanto para usuário
@@ -1173,22 +1249,22 @@ existem testando senhas em branco.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="apps.login.services.ResultadoLogin">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.login.services.</span></span><span class="sig-name descname"><span class="pre">ResultadoLogin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dados_autenticacao</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sessao</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sessao_erro</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/login/services.html#ResultadoLogin"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.login.services.ResultadoLogin" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.login.services.</span></span><span class="sig-name descname"><span class="pre">ResultadoLogin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dados_autenticacao</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sessao</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sessao_erro</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/login/services.html#ResultadoLogin"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Resultado do login orquestrado.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>dados_autenticacao</strong> (<em>dict</em>)</p></li>
-<li><p><strong>sessao</strong> (<a class="reference internal" href="#apps.sessoes.dominio.Sessao" title="apps.sessoes.dominio.Sessao"><em>Sessao</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>sessao</strong> (<em>Sessao</em><em> | </em><em>None</em>)</p></li>
 <li><p><strong>sessao_erro</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.login.services.ResultadoLogin.dados_autenticacao">
-<span class="sig-name descname"><span class="pre">dados_autenticacao</span></span><a class="headerlink" href="#apps.login.services.ResultadoLogin.dados_autenticacao" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">dados_autenticacao</span></span></dt>
 <dd><p>Dados retornados pelo Gateway (tokens,
 dados cadastrais, roles).</p>
 <dl class="field-list simple">
@@ -1199,20 +1275,20 @@ dados cadastrais, roles).</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.login.services.ResultadoLogin.sessao">
-<span class="sig-name descname"><span class="pre">sessao</span></span><a class="headerlink" href="#apps.login.services.ResultadoLogin.sessao" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sessao</span></span></dt>
 <dd><p>A sessão compartilhada criada, ou <code class="docutils literal notranslate"><span class="pre">None</span></code> se a
 criação falhou por indisponibilidade do Gateway.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#apps.sessoes.dominio.Sessao" title="apps.sessoes.dominio.Sessao">apps.sessoes.dominio.Sessao</a> | None</p>
+<dd class="field-odd"><p>apps.sessoes.dominio.Sessao | None</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="apps.login.services.ResultadoLogin.sessao_erro">
-<span class="sig-name descname"><span class="pre">sessao_erro</span></span><a class="headerlink" href="#apps.login.services.ResultadoLogin.sessao_erro" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sessao_erro</span></span></dt>
 <dd><p>Motivo da falha na criação da sessão, quando
 <code class="docutils literal notranslate"><span class="pre">sessao</span></code> é <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
 <dl class="field-list simple">
@@ -1223,30 +1299,30 @@ criação falhou por indisponibilidade do Gateway.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id14">
-<span class="sig-name descname"><span class="pre">dados_autenticacao</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#id14" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">dados_autenticacao</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id15">
-<span class="sig-name descname"><span class="pre">sessao</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#apps.sessoes.dominio.Sessao" title="apps.sessoes.dominio.Sessao"><span class="pre">Sessao</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#id15" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sessao</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sessao</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id16">
-<span class="sig-name descname"><span class="pre">sessao_erro</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#id16" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">sessao_erro</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="apps.login.services.LoginService">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.login.services.</span></span><span class="sig-name descname"><span class="pre">LoginService</span></span><a class="reference internal" href="_modules/apps/login/services.html#LoginService"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.login.services.LoginService" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.login.services.</span></span><span class="sig-name descname"><span class="pre">LoginService</span></span><a class="reference internal" href="_modules/apps/login/services.html#LoginService"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Autentica um usuário e cria sua sessão compartilhada.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="apps.login.services.LoginService.autenticar_e_criar_sessao">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">autenticar_e_criar_sessao</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">login</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">senha</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/login/services.html#LoginService.autenticar_e_criar_sessao"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.login.services.LoginService.autenticar_e_criar_sessao" title="Link para esta definição"></a></dt>
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">autenticar_e_criar_sessao</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">login</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">senha</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/login/services.html#LoginService.autenticar_e_criar_sessao"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a></dt>
 <dd><p>Autentica no Gateway e cria a sessão compartilhada.</p>
 <p>A autenticação real acontece no Keycloak, via Gateway. Se ela
 for bem-sucedida mas a criação da sessão falhar por
@@ -1266,8 +1342,8 @@ falha, se a sessão não pôde ser criada).</p>
 </dd>
 <dt class="field-odd">Levanta<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference internal" href="#apps.login.services.LoginError" title="apps.login.services.LoginError"><strong>LoginError</strong></a> – Login ou senha inválidos.</p></li>
-<li><p><a class="reference internal" href="#apps.sessoes.services.GatewayIndisponivelError" title="apps.sessoes.services.GatewayIndisponivelError"><strong>GatewayIndisponivelError</strong></a> – O Gateway não respondeu a tempo
+<li><p><strong>LoginError</strong> – Login ou senha inválidos.</p></li>
+<li><p><strong>GatewayIndisponivelError</strong> – O Gateway não respondeu a tempo
     ou está inacessível na chamada de autenticação.</p></li>
 </ul>
 </dd>
@@ -1278,7 +1354,7 @@ falha, se a sessão não pôde ser criada).</p>
 </ul>
 </dd>
 <dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#apps.login.services.ResultadoLogin" title="apps.login.services.ResultadoLogin"><em>ResultadoLogin</em></a></p>
+<dd class="field-odd"><p><em>ResultadoLogin</em></p>
 </dd>
 </dl>
 </dd></dl>

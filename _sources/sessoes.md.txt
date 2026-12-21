@@ -63,10 +63,9 @@ Request:
 {"login": "1234567", "senha": "minhaSenha123"}
 ```
 
-Resposta 201 — inclui todos os campos retornados pelo login do Gateway
-(`access_token`, `refresh_token`, `token_enriquecido`, dados
-cadastrais, `roles`) mais o campo `sessao` com o mesmo formato da
-resposta de "Criar sessão":
+Resposta 201 — inclui os dados cadastrais, as roles e os tokens OIDC
+retornados pelo Gateway (`access_token` e `refresh_token`), além do campo
+`sessao` no mesmo formato da resposta de "Criar sessão":
 
 ```json
 {
@@ -85,11 +84,9 @@ resposta de "Criar sessão":
 }
 ```
 
-Resposta 201 com `sessao: null` e `sessao_erro` preenchido — a
-autenticação no Keycloak já aconteceu de verdade e não é desfeita por
-uma falha secundária ao criar a sessão (mesmo princípio "not-blocking"
-que o Gateway já usa para o token enriquecido no login); os tokens
-retornados continuam válidos, só falta a sessão compartilhada.
+Se a autenticação for bem-sucedida, mas a sessão não puder ser criada, a
+resposta é 201 com `sessao: null` e `sessao_erro` preenchido. Os tokens OIDC
+retornados continuam válidos.
 
 Resposta 401 — login ou senha inválidos. Usuário inexistente no
 Keycloak recebe o mesmo tratamento (401), para não permitir que um

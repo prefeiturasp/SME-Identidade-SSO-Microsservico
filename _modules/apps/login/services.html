@@ -13,7 +13,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=2346ddef"></script>
+      <script src="../../../_static/documentation_options.js?v=c0c8e3fa"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../_static/translations.js?v=71a39b36"></script>
@@ -83,11 +83,13 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">apps.gateway_ms.cliente</span><span class="w"> </span><span class="kn">import</span> <span class="n">cliente_gateway_ms</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">apps.core.api_clients</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_api_client</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">apps.sessoes.dominio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sessao</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">apps.sessoes.services</span><span class="w"> </span><span class="kn">import</span> <span class="n">GatewayIndisponivelError</span><span class="p">,</span> <span class="n">SessaoService</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="n">_client</span> <span class="o">=</span> <span class="n">get_api_client</span><span class="p">(</span><span class="s2">"gateway"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="LoginError">
@@ -198,11 +200,13 @@
 <span class="sd">                ou está inacessível.</span>
 <span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="k">with</span> <span class="n">cliente_gateway_ms</span><span class="p">()</span> <span class="k">as</span> <span class="n">cliente</span><span class="p">:</span>
-                <span class="n">resposta</span> <span class="o">=</span> <span class="n">cliente</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
-                    <span class="s2">"/api/v1/autenticacao/login/"</span><span class="p">,</span>
-                    <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"login"</span><span class="p">:</span> <span class="n">login</span><span class="p">,</span> <span class="s2">"senha"</span><span class="p">:</span> <span class="n">senha</span><span class="p">},</span>
-                <span class="p">)</span>
+            <span class="n">resposta</span> <span class="o">=</span> <span class="n">_client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+                <span class="s2">"/api/v1/autenticacao/login/"</span><span class="p">,</span>
+                <span class="n">payload</span><span class="o">=</span><span class="p">{</span>
+                    <span class="s2">"login"</span><span class="p">:</span> <span class="n">login</span><span class="p">,</span>
+                    <span class="s2">"senha"</span><span class="p">:</span> <span class="n">senha</span><span class="p">,</span>
+                <span class="p">},</span>
+            <span class="p">)</span>
         <span class="k">except</span> <span class="n">httpx</span><span class="o">.</span><span class="n">HTTPError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
                 <span class="s2">"Falha ao autenticar </span><span class="si">%s</span><span class="s2"> no Gateway: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>

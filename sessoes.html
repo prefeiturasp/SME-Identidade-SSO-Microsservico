@@ -14,7 +14,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=2346ddef"></script>
+      <script src="_static/documentation_options.js?v=c0c8e3fa"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/translations.js?v=71a39b36"></script>
@@ -143,10 +143,9 @@ nenhum JWT adicional para representar a sessão.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"login"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234567"</span><span class="p">,</span><span class="w"> </span><span class="nt">"senha"</span><span class="p">:</span><span class="w"> </span><span class="s2">"minhaSenha123"</span><span class="p">}</span>
 </pre></div>
 </div>
-<p>Resposta 201 — inclui todos os campos retornados pelo login do Gateway
-(<code class="docutils literal notranslate"><span class="pre">access_token</span></code>, <code class="docutils literal notranslate"><span class="pre">refresh_token</span></code>, <code class="docutils literal notranslate"><span class="pre">token_enriquecido</span></code>, dados
-cadastrais, <code class="docutils literal notranslate"><span class="pre">roles</span></code>) mais o campo <code class="docutils literal notranslate"><span class="pre">sessao</span></code> com o mesmo formato da
-resposta de “Criar sessão”:</p>
+<p>Resposta 201 — inclui os dados cadastrais, as roles e os tokens OIDC
+retornados pelo Gateway (<code class="docutils literal notranslate"><span class="pre">access_token</span></code> e <code class="docutils literal notranslate"><span class="pre">refresh_token</span></code>), além do campo
+<code class="docutils literal notranslate"><span class="pre">sessao</span></code> no mesmo formato da resposta de “Criar sessão”:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"kc_user_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5c29cc47-0000-0000-0000-000000000000"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234567"</span><span class="p">,</span>
@@ -163,11 +162,9 @@ resposta de “Criar sessão”:</p>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Resposta 201 com <code class="docutils literal notranslate"><span class="pre">sessao:</span> <span class="pre">null</span></code> e <code class="docutils literal notranslate"><span class="pre">sessao_erro</span></code> preenchido — a
-autenticação no Keycloak já aconteceu de verdade e não é desfeita por
-uma falha secundária ao criar a sessão (mesmo princípio “not-blocking”
-que o Gateway já usa para o token enriquecido no login); os tokens
-retornados continuam válidos, só falta a sessão compartilhada.</p>
+<p>Se a autenticação for bem-sucedida, mas a sessão não puder ser criada, a
+resposta é 201 com <code class="docutils literal notranslate"><span class="pre">sessao:</span> <span class="pre">null</span></code> e <code class="docutils literal notranslate"><span class="pre">sessao_erro</span></code> preenchido. Os tokens OIDC
+retornados continuam válidos.</p>
 <p>Resposta 401 — login ou senha inválidos. Usuário inexistente no
 Keycloak recebe o mesmo tratamento (401), para não permitir que um
 consumidor descubra quais logins existem testando senhas em branco.</p>
