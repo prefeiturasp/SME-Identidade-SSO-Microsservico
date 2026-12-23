@@ -85,7 +85,7 @@ REST_FRAMEWORK = {
 SPECTACULAR_SETTINGS = {
     "TITLE": "SME-Identidade-SSO-Microsservico API",
     "DESCRIPTION": "API de sessão compartilhada e logout global do SSO-MS",
-    "VERSION": "1.0.0",
+    "VERSION": "1.0.1",
     "SERVE_INCLUDE_SCHEMA": False,
     "APPEND_COMPONENTS": {
         "securitySchemes": {
